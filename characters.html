@@ -15,8 +15,9 @@
     line-height: 1.8;
   }
   h1 { font-size: 1.9rem; text-align: center; letter-spacing: .08em; margin: 0 0 .2em; }
+  h2 { font-size: 1.25rem; letter-spacing: .1em; border-bottom: 1px solid var(--rule); padding-bottom: .2em; margin: 1.8em 0 1em; }
   .subtitle { text-align: center; color: var(--muted); margin: 0 0 1em; font-size: .95rem; }
-  .nav { text-align: center; margin: 0 0 2.2em; font-size: .95rem; }
+  .nav { text-align: center; margin: 0 0 1.6em; font-size: .95rem; }
   .nav a { color: var(--rule); }
   .grid {
     display: grid; gap: 16px 12px;
@@ -28,15 +29,12 @@
     border: 1px solid #ccc; background: #181820;
   }
   .card.wide { grid-column: span 2; }
-  .card.small img { width: 55%; margin: 0 auto; }
-  .card.small .name { font-size: .85rem; }
   .name { font-size: .95rem; margin: .4em 0 .05em; letter-spacing: .03em; }
   .role { color: var(--muted); font-size: .76rem; margin: 0; line-height: 1.5; }
   @media print {
     @page { size: A4; margin: 18mm 16mm; }
     body { max-width: none; padding: 0; font-size: 11pt; }
     .nav { display: none; }
-    .card img { height: auto; }
   }
 </style>
 </head>
@@ -46,95 +44,101 @@
 <p class="subtitle">豪華客船エデン号 ― 最終航海の記録</p>
 <p class="nav"><a href="index.html">あらすじ</a> ／ 登場人物</p>
 
+<h2>登場人物</h2>
 <div class="grid">
 
   <div class="card">
     <img src="images/saku.jpg" alt="久世 朔">
     <p class="name">久世 朔（26）</p>
-    <p class="role">主人公。船の機関部整備員。ツナギと工具が目印。胸ポケットに、妹の形見の懐中時計を持つ。</p>
+    <p class="role">主人公。機関部整備員。不器用で口数が少ないが、手先だけは確か。妹の形見の懐中時計を肌身離さない。</p>
   </div>
 
   <div class="card">
     <img src="images/mio.jpg" alt="御園生 澪">
     <p class="name">御園生 澪（18）</p>
-    <p class="role">ヒロイン。パーティ会場から逃げ出してきた、裸足の少女。</p>
+    <p class="role">ヒロイン。勝ち気で、考えるより先に体が動く。誰にも頼らず、一人で抱え込む癖がある。</p>
   </div>
 
   <div class="card">
     <img src="images/soichi.jpg" alt="小暮 惣一">
     <p class="name">小暮 惣一（68）</p>
-    <p class="role">老コック。彼のスープは、一行の休息と記録の拠り所になる。</p>
+    <p class="role">老コック。穏やかで聞き上手。長くこの船に乗る古参だが、若い頃の写真には秘密がある。</p>
   </div>
 
   <div class="card">
     <img src="images/mayu.jpg" alt="鳥飼 繭">
     <p class="name">鳥飼 繭（19）</p>
-    <p class="role">監視室でモニター監視のバイトをしていた現代っ子。スマホが武器。</p>
+    <p class="role">監視室のモニターバイト。スマホ依存の現代っ子で口は軽いが、観察眼とメモ魔ぶりが一行を救う。</p>
   </div>
 
   <div class="card">
     <img src="images/shoko.jpg" alt="逢沢 硝子">
     <p class="name">逢沢 硝子（31）</p>
-    <p class="role">船医。冷静な処置と観察眼で一行を支える。</p>
+    <p class="role">船医。冷静沈着で感情を表に出さない。処置は的確で、容赦がない。</p>
   </div>
 
   <div class="card">
     <img src="images/haruka.jpg" alt="茅野 遥">
     <p class="name">茅野 遥（14）</p>
-    <p class="role">弟を探す少年。壊れた携帯ゲーム機を手放せない。</p>
+    <p class="role">内気な少年。弟を探して船内をさまよう。壊れた携帯ゲーム機が心の拠り所。</p>
   </div>
 
   <div class="card">
     <img src="images/kyoichi.jpg" alt="壬生 響一">
     <p class="name">壬生 響一（34）</p>
-    <p class="role">バーテンダー。バーが持ち場の、味方側の大人。</p>
+    <p class="role">バーテンダー。飄々として掴みどころがないが、人の機微には聡い。</p>
   </div>
 
   <div class="card">
     <img src="images/ren.jpg" alt="狗飼 弦">
     <p class="name">狗飼 弦（30）</p>
-    <p class="role">傭兵。「契約」で動く。澪の回収が任務。</p>
+    <p class="role">傭兵。感情を見せず、「契約」にだけ忠実。その線引きが、やがて運命を分ける。</p>
   </div>
 
   <div class="card">
     <img src="images/iwao.jpg" alt="楢崎 巌">
     <p class="name">楢崎 巌（62）</p>
-    <p class="role">エデン号の船長。</p>
+    <p class="role">エデン号の船長。威厳と頑固さで、20年この船を見てきた。</p>
   </div>
 
   <div class="card">
     <img src="images/kiriko.jpg" alt="九重 霧子">
     <p class="name">九重 霧子（46）</p>
-    <p class="role">製薬主任。</p>
+    <p class="role">製薬主任。物腰は柔らかいが、目が笑わない。</p>
   </div>
 
   <div class="card">
     <img src="images/shizuma.jpg" alt="笠原 静馬">
     <p class="name">笠原 静馬（72）</p>
-    <p class="role">老人の乗客。</p>
+    <p class="role">老人の乗客。多くを語らないが、節目で核心を突く。</p>
   </div>
+
+  <div class="card">
+    <img src="images/akari_face.jpg" alt="久世 灯">
+    <p class="name">久世 灯</p>
+    <p class="role">朔の妹。故人。明るく、兄をよく笑わせた。</p>
+  </div>
+
+  <div class="card wide">
+    <img src="images/akari.jpg" alt="夢の中の灯">
+    <p class="name">夢の中の灯</p>
+    <p class="role">201号室の夢に現れる、記憶の中の灯。</p>
+  </div>
+
+</div>
+
+<h2>敵</h2>
+<div class="grid">
 
   <div class="card">
     <img src="images/hakuro.jpg" alt="白蝋">
     <p class="name">白蝋</p>
-    <p class="role">執拗に追跡する影。元・二等機関士 佐々本健一。制服の残骸に巨大なレンチが癒着している。</p>
-  </div>
-
-  <div class="card wide">
-    <img src="images/akari.jpg" alt="久世 灯">
-    <p class="name">久世 灯</p>
-    <p class="role">朔の妹。故人。――夢の中の灯。</p>
-  </div>
-
-  <div class="card small">
-    <img src="images/shop.jpg" alt="売店の影">
-    <p class="name">売店の影</p>
-    <p class="role">唯一、襲ってこない影。値札とメモだけで会話する、ひょうきんな店員。</p>
+    <p class="role">執拗に追い続ける影。元・二等機関士 佐々本健一。制服の残骸に巨大なレンチが癒着している。</p>
   </div>
 
   <div class="card">
-    <img src="images/000.jpg" alt="000">
-    <p class="name">000</p>
+    <img src="images/000.jpg" alt="？">
+    <p class="name">？</p>
     <p class="role">……</p>
   </div>
 
