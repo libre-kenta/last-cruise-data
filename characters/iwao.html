@@ -54,6 +54,13 @@
     body { max-width: none; padding: 0; font-size: 11pt; }
     .nav { display: none; }
   }
+
+  .mini-sprites figure { margin: 1em 0; text-align: center; }
+  .mini-sprites img {
+    max-width: 100%; height: auto; background: #181820;
+    border: 1px solid #ccc; image-rendering: pixelated;
+  }
+  .mini-sprites figcaption { color: var(--muted); font-size: .82rem; margin-top: .3em; }
 </style>
 </head>
 <body>
@@ -71,6 +78,13 @@
 <p>進水以来20年、エデン号の指揮を執ってきた初代からの船長。最終航海の責任者として船に残る。</p>
 <h2>来歴</h2>
 <p>1998年、「初代船長」という名誉に目が眩んで地下ラボの存在を黙認し、告発しようとした部下・佐々本健一を見殺しにした。以来20年間、船底からの泣き声の幻聴に怯えて酒に溺れ続けた凡庸な罪人である。</p>
+<h2>ミニキャラ</h2>
+<p>船内を歩くミニキャラのスプライトシート。</p>
+<div class="mini-sprites">
+  <figure><img src="../images/mini_iwao_walk.png" alt="楢崎 巌 ミニキャラ 歩行シート（4方向）" style="width:384px;"><figcaption>歩行（下・左・右・上の4方向）</figcaption></figure>
+  <figure><img src="../images/mini_iwao_side.png" alt="楢崎 巌 ミニキャラ 横向き歩行"><figcaption>横向き歩行</figcaption></figure>
+  <figure><img src="../images/mini_iwao_poses.png" alt="楢崎 巌 ミニキャラ 特殊ポーズ"><figcaption>特殊ポーズ（驚く／倒れる／ダメージ／座る／眠る／がっくり）</figcaption></figure>
+</div>
 <h2>関連項目</h2>
 <p class="related"><a href="../characters.html">登場人物一覧</a> ／ <a href="hakuro.html">白蝋</a> ／ <a href="saku.html">久世朔</a></p>
 <details class="spoiler">
