@@ -1,0 +1,294 @@
+/* ============================================================
+   『豪華客船エデン号』公式サイト 共通演出レイヤー
+   ―― 灯と影：深い藍の夜に、金・琥珀の灯り。
+   本文・事実には触れず、装飾と動きだけを重ねる。
+   ============================================================ */
+
+:root {
+  --ink: #ece2c9;            /* 本文：温かい象牙色（各ページの --ink を夜仕様に差し替え） */
+  --muted: #a79c80;          /* 補足テキスト */
+  --rule: #c39a4a;           /* 罫・見出しの金 */
+  --gold: #d8b26a;
+  --gold-bright: #f2d98f;
+  --gold-line: rgba(216, 178, 106, .38);
+  --night-1: #0a0f24;
+  --night-2: #05070f;
+}
+
+html {
+  background: var(--night-2);
+  scrollbar-color: #7d6130 var(--night-2);
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--night-2); }
+::-webkit-scrollbar-thumb { background: #6d5626; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #8a6d2f; }
+
+::selection { background: rgba(216, 178, 106, .85); color: #171106; }
+
+body {
+  background:
+    radial-gradient(ellipse 90% 340px at 50% -120px, rgba(240, 198, 104, .13), transparent 70%),
+    radial-gradient(ellipse 120% 500px at 50% 115%, rgba(38, 54, 110, .20), transparent 70%),
+    linear-gradient(180deg, var(--night-1) 0%, #070b1a 55%, var(--night-2) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  transition: opacity .25s ease;
+}
+
+/* ページ遷移：明転／暗転 */
+html.lc-on body { animation: lc-fade-in .55s ease both; }
+html.lc-leave body { opacity: 0; }
+@keyframes lc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* 上部にたゆたうシャンデリアの灯り */
+body::before {
+  content: "";
+  position: fixed;
+  top: -170px; left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 120vw); height: 360px;
+  background: radial-gradient(ellipse at center, rgba(242, 205, 120, .16), rgba(242, 205, 120, .05) 45%, transparent 68%);
+  pointer-events: none;
+  z-index: 1;
+  animation: lc-breathe 7.5s ease-in-out infinite alternate;
+}
+@keyframes lc-breathe { from { opacity: .72; } to { opacity: 1; } }
+
+/* 画面の縁をそっと落とすヴィネット */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse 105% 90% at 50% 45%, transparent 58%, rgba(0, 0, 0, .38) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- 見出し ---------- */
+
+h1 {
+  color: var(--gold-bright);
+  text-shadow: 0 0 26px rgba(232, 169, 78, .28);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background: linear-gradient(100deg, #c49b4e 20%, #f6e3a6 42%, #fff3cf 50%, #f6e3a6 58%, #c49b4e 80%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: lc-shimmer 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes lc-shimmer { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
+h1::after {
+  content: "";
+  display: block;
+  width: min(250px, 62%);
+  height: 1px;
+  margin: .5em auto 0;
+  background: linear-gradient(90deg, transparent, rgba(216, 178, 106, .9), transparent);
+}
+
+h2::before {
+  content: "◆";
+  font-size: .48em;
+  color: var(--gold);
+  margin-right: .6em;
+  vertical-align: .42em;
+  opacity: .9;
+  text-shadow: 0 0 8px rgba(232, 169, 78, .5);
+}
+
+/* ---------- リンク ---------- */
+
+a { color: #dcbc72; }
+a:hover { color: var(--gold-bright); text-shadow: 0 0 10px rgba(232, 169, 78, .45); }
+.nav a { color: #dcbc72; }
+
+/* ---------- 画像・カード ---------- */
+
+.card img, .portrait img {
+  border-color: var(--gold-line);
+  transition: transform .45s ease, box-shadow .45s ease, filter .45s ease, border-color .45s ease;
+}
+.card a:hover img, .card a:focus-visible img {
+  transform: translateY(-3px);
+  filter: brightness(1.13);
+  border-color: rgba(242, 217, 143, .85);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .55), 0 0 20px rgba(232, 169, 78, .35);
+}
+.card a:hover .name { color: var(--gold-bright); }
+.portrait img:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 0 26px rgba(232, 169, 78, .22);
+}
+body img { border-color: var(--gold-line); }
+
+/* ---------- 表 ---------- */
+
+table.profile th, table.spec th {
+  background: rgba(216, 178, 106, .12);
+  color: var(--gold-bright);
+}
+table.profile th, table.profile td,
+table.spec th, table.spec td { border-color: rgba(216, 178, 106, .32); }
+
+/* ---------- ダウンロード枠 ---------- */
+
+.dl {
+  border: 1px solid rgba(216, 178, 106, .5);
+  background: linear-gradient(180deg, rgba(216, 178, 106, .07), rgba(8, 11, 24, .35));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 24px rgba(216, 178, 106, .04);
+  border-radius: 6px;
+}
+.dl > a {
+  display: inline-block;
+  padding: .5em 1.5em;
+  border: 1px solid rgba(216, 178, 106, .75);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(242, 205, 120, .25), rgba(24, 18, 6, .25));
+  color: var(--gold-bright);
+  text-decoration: none;
+  transition: box-shadow .4s ease, background .4s ease;
+}
+.dl > a:hover { box-shadow: 0 0 24px rgba(232, 169, 78, .4); }
+.dl-main > a { animation: lc-glow-pulse 4.6s ease-in-out infinite alternate; }
+@keyframes lc-glow-pulse {
+  from { box-shadow: 0 0 6px rgba(232, 169, 78, .12); }
+  to   { box-shadow: 0 0 26px rgba(232, 169, 78, .42); }
+}
+
+/* ---------- その他 ---------- */
+
+.screen-note {
+  border: 1px dashed rgba(216, 178, 106, .45);
+  color: var(--muted);
+  background: rgba(255, 255, 255, .03);
+}
+
+.spoiler { background: rgba(122, 31, 31, .13); border-color: #93322f; }
+.spoiler summary { color: #e3a3a0; }
+.spoiler h2 { color: #e3a3a0; border-left-color: #93322f; }
+.spoiler-note { color: #d99a97; }
+
+.mini-sprites img { border-color: var(--gold-line); }
+.mini-sprites figcaption { color: var(--muted); }
+
+/* ---------- スクロールで灯る（JSが付与） ---------- */
+
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .85s ease, transform .85s ease; }
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* ---------- JSが差し込む演出要素 ---------- */
+
+#lc-dust { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+
+.lc-halo {
+  position: fixed; left: 0; top: 0;
+  width: 340px; height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 205, 120, .13), rgba(242, 205, 120, .045) 42%, transparent 68%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.lc-sparks { position: absolute; left: 0; top: 0; width: 100%; height: 0; pointer-events: none; z-index: 5; }
+.lc-spark {
+  position: absolute;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #ffeec0;
+  box-shadow: 0 0 7px 2px rgba(242, 205, 120, .55);
+  opacity: 0;
+  animation: lc-twinkle var(--d, 4s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+@keyframes lc-twinkle {
+  0% { opacity: 0; transform: scale(.55); }
+  55% { opacity: .95; }
+  100% { opacity: .18; transform: scale(1.15); }
+}
+
+.lc-waves {
+  position: relative;
+  height: 64px;
+  margin: 3.2em -24px -64px;
+  overflow: hidden;
+  opacity: .55;
+  pointer-events: none;
+}
+.lc-waves::before, .lc-waves::after {
+  content: "";
+  position: absolute; left: 0; bottom: 0;
+  width: 200%; height: 100%;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='64' viewBox='0 0 600 64' preserveAspectRatio='none'%3E%3Cpath d='M0 34 C 150 58, 350 10, 600 34 L600 64 L0 64 Z' fill='rgba(38,54,110,0.35)'/%3E%3Cpath d='M0 34 C 150 58, 350 10, 600 34' fill='none' stroke='rgba(216,178,106,0.5)' stroke-width='1.4'/%3E%3C/svg%3E");
+  animation: lc-wave-slide 26s linear infinite;
+}
+.lc-waves::after {
+  opacity: .5;
+  animation-duration: 41s;
+  animation-direction: reverse;
+  transform: translateY(9px) scaleY(.72);
+  transform-origin: bottom;
+}
+@keyframes lc-wave-slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.lc-waves::after { animation-name: lc-wave-slide2; }
+@keyframes lc-wave-slide2 { from { transform: translateX(-50%) translateY(9px) scaleY(.72); } to { transform: translateX(0) translateY(9px) scaleY(.72); } }
+
+@media (max-width: 640px) {
+  .lc-waves { height: 44px; }
+  h1 { text-shadow: 0 0 18px rgba(232, 169, 78, .25); }
+}
+
+/* ---------- 動きを控える設定 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv { opacity: 1 !important; transform: none !important; }
+  html.lc-leave body { opacity: 1; }
+}
+
+/* ---------- 印刷時は白紙の清書に戻す ---------- */
+
+@media print {
+  :root { --ink: #111; --muted: #555; --rule: #333; }
+  html { background: #fff; }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  body::before, body::after { display: none !important; }
+  #lc-dust, .lc-halo, .lc-sparks, .lc-waves { display: none !important; }
+  h1 {
+    color: #111 !important;
+    background: none !important;
+    -webkit-text-fill-color: #111 !important;
+    text-shadow: none !important;
+    animation: none !important;
+  }
+  h1::after { background: #999; }
+  h2::before { color: #333; text-shadow: none; }
+  a, .nav a { color: #111 !important; text-shadow: none !important; }
+  table.profile th, table.spec th { background: #f2f2f2 !important; color: #111 !important; }
+  table.profile th, table.profile td, table.spec th, table.spec td { border-color: #999 !important; }
+  .dl { background: #fff !important; box-shadow: none !important; border-color: #999 !important; }
+  .dl > a { background: none !important; border-color: #999 !important; color: #111 !important; animation: none !important; }
+  .spoiler { background: #fdf7f7 !important; }
+  .spoiler summary, .spoiler h2 { color: #7a1f1f !important; }
+  .spoiler-note { color: #7a1f1f !important; }
+  .rv { opacity: 1 !important; transform: none !important; }
+  .card img, .portrait img, body img { border-color: #ccc !important; box-shadow: none !important; filter: none !important; }
+}
