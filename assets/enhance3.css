@@ -1,0 +1,112 @@
+/* 『豪華客船エデン号』演出レイヤー第3弾 ― 霧・雨・灯の円・影・航跡
+   装飾と操作補助のみ。本文・事実・リンク先には干渉しない。 */
+:root{--lc3-gold:#d8b26a;--lc3-gold-b:#f2d98f;--lc3-fog:.5;--lc3-depth:0}
+/* ---- 固定アンビエント層 ---- */
+.lc3-ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.lc3-fog{position:absolute;left:-30%;width:160%;height:46vh;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(190,205,235,.14),rgba(190,205,235,0) 65%);
+  filter:blur(18px);opacity:var(--lc3-fog);will-change:transform}
+.lc3-fog-a{top:-14vh;animation:lc3-drift 67s ease-in-out infinite alternate}
+.lc3-fog-b{bottom:-18vh;animation:lc3-drift 89s ease-in-out infinite alternate-reverse}
+@keyframes lc3-drift{from{transform:translateX(-4%) translateY(0)}to{transform:translateX(4%) translateY(2.5vh)}}
+.lc3-sea{position:absolute;left:0;right:0;bottom:0;height:22vh;
+  background:linear-gradient(to top,rgba(216,178,106,.10),rgba(216,178,106,0) 70%);
+  animation:lc3-sea 9s ease-in-out infinite alternate}
+@keyframes lc3-sea{from{opacity:.45}to{opacity:.95}}
+.lc3-rain{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.lc3-flash{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 0%,rgba(220,232,255,.9),rgba(220,232,255,0) 60%);opacity:0}
+.lc3-flash-go{animation:lc3-flash 1.1s ease-out}
+@keyframes lc3-flash{0%{opacity:0}6%{opacity:.55}14%{opacity:.08}22%{opacity:.4}100%{opacity:0}}
+/* 船窓の灯り（左右の舷窓列） */
+.lc3-ports{position:absolute;top:0;bottom:0;width:14px;display:flex;flex-direction:column;justify-content:space-around;align-items:center}
+.lc3-ports-l{left:5px}.lc3-ports-r{right:5px}
+.lc3-port{width:7px;height:7px;border-radius:50%;border:1px solid rgba(216,178,106,.55);
+  background:radial-gradient(circle,#ffe9b0 0%,rgba(216,178,106,.25) 70%);opacity:.35}
+.lc3-port.lit{opacity:1;box-shadow:0 0 9px 2px rgba(242,217,143,.55)}
+@media(max-width:760px){.lc3-ports{display:none}}
+/* ---- 灯の円（ポインタ追従） ---- */
+.lc3-lamp{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  pointer-events:none;z-index:3;mix-blend-mode:screen;opacity:0;transition:opacity .6s;
+  background:radial-gradient(circle,rgba(255,226,160,.20) 0%,rgba(216,178,106,.10) 38%,rgba(216,178,106,0) 68%)}
+.lc3-lamp-on{opacity:1}
+/* タップ波紋＋火花 */
+.lc3-ring{position:fixed;z-index:4;pointer-events:none;border:1.5px solid rgba(242,217,143,.85);border-radius:50%;
+  transform:translate(-50%,-50%);animation:lc3-ring .9s ease-out forwards}
+@keyframes lc3-ring{from{width:8px;height:8px;opacity:.95}to{width:150px;height:150px;opacity:0}}
+.lc3-spark{position:fixed;z-index:4;pointer-events:none;width:4px;height:4px;border-radius:50%;
+  background:#ffe9b0;box-shadow:0 0 6px 1px rgba(242,217,143,.8);animation:lc3-spark .8s ease-out forwards}
+@keyframes lc3-spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+/* ---- 見出し：ランタン灯＋航跡ライン ---- */
+h1{position:relative}
+.lc3-h1-glow{position:absolute;inset:-.4em -1em;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 55%,rgba(216,178,106,.20),rgba(216,178,106,0) 65%);
+  animation:lc3-flicker 4.6s ease-in-out infinite}
+@keyframes lc3-flicker{0%,100%{opacity:.75}38%{opacity:1}52%{opacity:.6}66%{opacity:.95}}
+h2{position:relative}
+.lc3-wake{display:block;width:100%;height:10px;margin-top:.35em;overflow:visible}
+.lc3-wake path{fill:none;stroke:rgba(216,178,106,.55);stroke-width:1.4;stroke-linecap:round;
+  stroke-dasharray:5 7;animation:lc3-wake 14s linear infinite}
+@keyframes lc3-wake{to{stroke-dashoffset:-240}}
+/* ---- カード：3Dチルト＋後光＋光帯 ---- */
+.card{position:relative;transform-style:preserve-3d;will-change:transform}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,233,176,.20),rgba(255,233,176,0) 55%);
+  opacity:0;transition:opacity .35s}
+.card:hover::before,.card:focus-within::before,.card.lc3-touch::before{opacity:1}
+.card img{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .6s}
+.card:hover img,.card:focus-within img{transform:scale(1.045);filter:brightness(1.09) saturate(1.05)}
+.card .name{transition:letter-spacing .45s,color .45s}
+.card:hover .name,.card:focus-within .name{letter-spacing:.14em;color:var(--lc3-gold-b)}
+/* ---- 立ち絵：額縁の灯り＋影の漂い ---- */
+.portrait{position:relative}
+.portrait img{transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s}
+.portrait:hover img{transform:scale(1.018);box-shadow:0 0 34px 4px rgba(216,178,106,.30)}
+.lc3-shadow-drift{position:absolute;top:4%;height:88%;aspect-ratio:3/4;pointer-events:none;opacity:.16;
+  filter:blur(3px) brightness(0);animation:lc3-drift-shadow 26s ease-in-out infinite alternate}
+@keyframes lc3-drift-shadow{from{left:-6%;transform:skewX(-4deg)}to{left:78%;transform:skewX(4deg)}}
+/* ---- ミニキャラの船内散歩 ---- */
+.lc3-walker{position:fixed;bottom:6px;left:-70px;width:48px;height:48px;z-index:2;pointer-events:none;
+  background-repeat:no-repeat;background-size:384px 48px;image-rendering:pixelated;opacity:.92;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));animation:lc3-walk-x linear forwards,lc3-walk-frames .8s steps(8) infinite}
+.lc3-walker.flip{transform:scaleX(-1)}
+@keyframes lc3-walk-x{to{left:calc(100vw + 70px)}}
+@keyframes lc3-walk-frames{to{background-position-x:-384px}}
+/* ---- ページ遷移：灯りの幕 ---- */
+.lc3-curtain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 50%,#1a2247 0%,#05070f 72%);transition:opacity .38s ease}
+.lc3-curtain::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;
+  background:#ffe9b0;box-shadow:0 0 26px 10px rgba(242,217,143,.75);animation:lc3-flicker 1.2s ease-in-out infinite}
+.lc3-curtain-on{opacity:1;pointer-events:auto}
+/* ---- 隠し要素：4:19 ---- */
+.lc3-clock{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.lc3-clock-on{opacity:1}
+.lc3-clock-face{width:min(62vw,300px);aspect-ratio:1;border-radius:50%;position:relative;
+  border:3px solid rgba(216,178,106,.8);background:radial-gradient(circle,#101736 0%,#05070f 78%);
+  box-shadow:0 0 60px 8px rgba(216,178,106,.28),inset 0 0 40px rgba(0,0,0,.7)}
+.lc3-hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;background:var(--lc3-gold-b);border-radius:3px}
+.lc3-hand-h{width:5px;height:27%;transform:translateX(-50%) rotate(129.5deg)}
+.lc3-hand-m{width:3px;height:40%;transform:translateX(-50%) rotate(114deg)}
+.lc3-clock-pin{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border-radius:50%;background:var(--lc3-gold-b)}
+.lc3-clock-num{position:absolute;left:0;right:0;bottom:17%;text-align:center;color:var(--lc3-gold-b);
+  font-size:1.5rem;letter-spacing:.35em;text-indent:.35em}
+/* 章の灯りレール強化（既存 .lc-rail への上乗せ） */
+.lc-rail a{transition:all .4s}
+.lc-rail a:hover,.lc-rail a:focus-visible{box-shadow:0 0 14px 3px rgba(242,217,143,.65)}
+/* ネタバレ開閉の灯り */
+.spoiler summary{transition:text-shadow .4s}
+.spoiler[open] summary{text-shadow:0 0 14px rgba(216,178,106,.65)}
+/* 表の行ホバー */
+table.profile tr,table.spec tr{transition:background .3s}
+table.profile tr:hover,table.spec tr:hover{background:rgba(216,178,106,.09)}
+/* リンクの灯り下線 */
+.nav a,.related a{position:relative;text-decoration:none}
+.nav a::after,.related a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--lc3-gold-b),transparent);
+  transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after,.related a:hover::after,.related a:focus-visible::after{transform:scaleX(1)}
+@media (prefers-reduced-motion: reduce){
+  .lc3-fog,.lc3-sea,.lc3-h1-glow,.lc3-wake path,.lc3-shadow-drift,.lc3-walker{animation:none!important}
+  .lc3-rain,.lc3-lamp,.lc3-walker,.lc3-shadow-drift{display:none!important}
+  .card,.card img,.portrait img{transition:none!important}
+}
+@media print{.lc3-ambient,.lc3-lamp,.lc3-walker,.lc3-curtain,.lc3-clock,.lc3-shadow-drift{display:none!important}}
