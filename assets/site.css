@@ -1,0 +1,313 @@
+/* ============================================================
+   『豪華客船エデン号 ― 最終航海の記録』公式サイト 共通スタイル
+   ―― 深い藍（濃紺）の夜に、金の灯り。静的で読みやすい設計。
+   演出・アニメーションは持たず、本文の読みやすさを優先する。
+   ============================================================ */
+
+:root {
+  --bg: #0a0f24;              /* 背景：濃紺 */
+  --bg-deep: #05070f;         /* 背景の最も暗い部分 */
+  --panel: #101736;           /* 表・枠などの面 */
+  --panel-2: #0d1330;
+  --ink: #ece2c9;             /* 本文：温かい象牙色 */
+  --muted: #b3a888;           /* 補足テキスト */
+  --gold: #d8b26a;            /* 金 */
+  --gold-strong: #c39a4a;     /* 罫・見出しの金 */
+  --gold-bright: #f2d98f;     /* リンク hover 等 */
+  --line: rgba(216, 178, 106, .38);
+  --line-soft: rgba(216, 178, 106, .22);
+  --danger: #e08a84;          /* ネタバレ警告（暗背景用に明るく） */
+  --danger-line: #a03a34;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  background: var(--bg-deep);
+}
+
+body {
+  margin: 0 auto;
+  max-width: 880px;
+  padding: 40px 24px 72px;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg) 0%, #070b1a 55%, var(--bg-deep) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "Times New Roman", serif;
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection { background: rgba(216, 178, 106, .85); color: #171106; }
+
+/* ---------- 見出し ---------- */
+
+h1 {
+  font-size: 2rem;
+  text-align: center;
+  letter-spacing: .08em;
+  margin: 0 0 .25em;
+  color: var(--gold-bright);
+}
+
+h2 {
+  font-size: 1.25rem;
+  letter-spacing: .04em;
+  margin: 2.4em 0 .8em;
+  padding-left: .6em;
+  border-left: 4px solid var(--gold-strong);
+  color: var(--ink);
+  break-after: avoid;
+}
+
+h3 {
+  font-size: 1.05rem;
+  letter-spacing: .04em;
+  margin: 1.6em 0 .4em;
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.subtitle {
+  text-align: center;
+  text-indent: 0;
+  color: var(--muted);
+  margin: 0 0 1em;
+  font-size: .95rem;
+}
+
+/* ---------- ナビゲーション ---------- */
+
+.nav {
+  text-align: center;
+  text-indent: 0;
+  margin: 0 0 1.8em;
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.nav a { color: var(--gold); }
+
+/* ---------- 本文 ---------- */
+
+p {
+  margin: .85em 0;
+  text-indent: 1em;
+}
+
+p.lead, .lead {
+  font-size: 1.02rem;
+  text-indent: 0;
+}
+
+a { color: var(--gold); }
+a:hover { color: var(--gold-bright); }
+
+img { max-width: 100%; }
+
+.note { color: var(--muted); font-size: .9rem; }
+
+/* あらすじページ冒頭の印刷案内 */
+.screen-note {
+  margin: 0 auto 20px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-family: sans-serif;
+  font-size: .88rem;
+  text-indent: 0;
+}
+
+/* ---------- 画像 ---------- */
+
+.portrait { text-align: center; margin: 1.4em 0; }
+
+.portrait img {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #181820;
+}
+
+.noimage {
+  max-width: 420px;
+  height: 300px;
+  margin: 0 auto;
+  background: radial-gradient(ellipse at 50% 65%, #3a3a46 0%, #181820 55%, #060608 100%);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.noimage span {
+  color: #9a9aa6;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  padding-bottom: 14px;
+}
+
+/* ミニキャラのスプライト紹介（静止画のみ） */
+.mini-sprites figure { margin: 1.2em 0; text-align: center; }
+
+.mini-sprites img {
+  max-width: 100%;
+  height: auto;
+  background: #181820;
+  border: 1px solid var(--line-soft);
+  image-rendering: pixelated;
+}
+
+.mini-sprites figcaption {
+  color: var(--muted);
+  font-size: .82rem;
+  margin-top: .3em;
+}
+
+.mini-trivia { color: var(--muted); font-size: .92rem; }
+
+/* ---------- 表 ---------- */
+
+table.profile, table.spec {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+}
+
+table.profile { margin: 1em auto; }
+
+table.profile th, table.profile td,
+table.spec th, table.spec td {
+  border: 1px solid var(--line-soft);
+  padding: .5em .9em;
+  text-align: left;
+  vertical-align: top;
+  font-size: .95rem;
+}
+
+table.profile th, table.spec th {
+  background: var(--panel);
+  color: var(--gold);
+  font-weight: normal;
+  white-space: nowrap;
+  letter-spacing: .05em;
+  width: 11em;
+}
+
+table.profile th { width: auto; }
+
+/* 動作環境表（項目／最低／推奨の3列） */
+table.spec.req th { width: auto; }
+table.spec.req th:first-child { width: 7em; }
+
+/* ---------- 登場人物一覧のカード ---------- */
+
+.grid {
+  display: grid;
+  gap: 20px 14px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+
+.card { text-align: center; }
+
+.card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line-soft);
+  background: #181820;
+}
+
+.card.wide { grid-column: span 2; }
+
+.card a { color: inherit; text-decoration: none; display: block; }
+.card a:hover .name { text-decoration: underline; color: var(--gold-bright); }
+
+.card .name {
+  font-size: .98rem;
+  margin: .45em 0 .05em;
+  letter-spacing: .03em;
+  text-indent: 0;
+}
+
+.card .role {
+  color: var(--muted);
+  font-size: .8rem;
+  margin: 0;
+  line-height: 1.6;
+  text-indent: 0;
+}
+
+/* ---------- ダウンロード ---------- */
+
+.dl {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  padding: 1.1em 1.3em;
+  margin: 1em 0;
+}
+
+.dl p { text-indent: 0; }
+.dl > a { font-size: 1.08rem; font-weight: bold; }
+
+/* ---------- 関連項目 ---------- */
+
+.related { font-size: .95rem; line-height: 2; text-indent: 0; }
+.related a { color: var(--gold); }
+
+/* ---------- ネタバレ折りたたみ ---------- */
+
+.spoiler {
+  margin-top: 3em;
+  border: 2px solid var(--danger-line);
+  padding: 0 1.2em 1em;
+  background: rgba(122, 31, 31, .14);
+}
+
+.spoiler summary {
+  cursor: pointer;
+  color: var(--danger);
+  font-weight: bold;
+  padding: .9em 0 .3em;
+  letter-spacing: .05em;
+  font-size: 1.05rem;
+}
+
+.spoiler h2 { border-left-color: var(--danger-line); color: var(--danger); }
+.spoiler-note { color: var(--danger); font-size: .9rem; text-align: center; text-indent: 0; }
+
+/* ---------- レスポンシブ ---------- */
+
+@media (max-width: 560px) {
+  body { padding: 28px 16px 56px; }
+  h1 { font-size: 1.65rem; }
+  table.profile th, table.spec th { width: auto; white-space: normal; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+}
+
+/* ---------- 印刷 ---------- */
+
+@media print {
+  @page { size: A4; margin: 20mm 18mm; }
+  html, body { background: #fff; }
+  body {
+    max-width: none;
+    padding: 0;
+    color: #111;
+    font-size: 11pt;
+    line-height: 1.75;
+  }
+  h1 { color: #111; font-size: 18pt; }
+  h2 { border-left-color: #333; color: #111; font-size: 12.5pt; margin-top: 1.8em; }
+  a { color: #111; }
+  .nav, .screen-note { display: none; }
+  .subtitle, .note, .card .role, .mini-sprites figcaption, .mini-trivia { color: #555; }
+  .dl { background: #fff; border-color: #999; }
+  table.profile th, table.spec th { background: #f2f2f2; color: #111; border-color: #bbb; }
+  table.profile td, table.spec td { border-color: #bbb; }
+  .portrait img, .card img, .mini-sprites img { border-color: #ccc; }
+  p { orphans: 3; widows: 3; }
+}
