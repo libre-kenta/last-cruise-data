@@ -335,47 +335,7 @@ if(!mobile&&!reduced){
   setTimeout(function(){p.classList.remove("cross");},2600);},9000);
 }
 
-/* ミニキャラ（専用足場・最大2・灯円についてくる・放置で座る/眠る） */
-if(!reduced&&mode!=="still"){
- var lane=el("div","lc4-lane");document.body.appendChild(lane);
- var HAS_WALK={gen:1,haruka:1,iwao:1,kiriko:1,kyoichi:1,mayu:1,mio:1,saku:1,shizuma:1,shoko:1,soichi:1};
- var miniSlugs=(slug&&DATA[slug]?[slug]:["saku","mio"]).filter(function(s){return HAS_WALK[s];});
- if(!miniSlugs.length)lane.style.display="none";
- if(mobile)miniSlugs=miniSlugs.slice(0,1);
- var minis=miniSlugs.map(function(s,i){
-  var m=el("div","lc4-mini");m.title=DATA[s].name;
-  m.style.backgroundImage="url("+base+"images/mini_"+s+"_walk.png)";
-  m.style.left=(60+i*90)+"px";lane.appendChild(m);
-  return{el:m,x:60+i*90,dir:1,frame:0,state:"walk",idle:0};});
- var lampX=null;
- document.addEventListener("pointermove",function(e){lampX=e.clientX;},{passive:true});
- minis.forEach(function(m){m.el.addEventListener("click",function(){
-   m.dir*=-1;m.el.classList.remove("sleep","sit");m.state="walk";m.idle=0;});});
- var lastMove=Date.now();
- document.addEventListener("pointermove",function(){lastMove=Date.now();},{passive:true});
- setInterval(function(){
-  if(document.hidden||mode==="still")return;
-  var idleSec=(Date.now()-lastMove)/1000;
-  minis.forEach(function(m,i){
-   if(idleSec>45){m.el.classList.add("sleep");m.el.classList.remove("sit");return;}
-   if(idleSec>20){m.el.classList.add("sit");return;}
-   m.el.classList.remove("sleep","sit");
-   if(lampX!==null&&i===0){ /* 一人目だけ灯円へ。二人目は縁で止まる */
-     if(Math.abs(lampX-m.x)>70)m.dir=lampX>m.x?1:-1;}
-   if(Math.random()<.008)m.dir*=-1;
-   if(Math.random()<.01){m.el.classList.add("startle");
-     setTimeout(function(){m.el.classList.remove("startle");},500);}
-   m.x+=m.dir*2.2;
-   if(m.x<10){m.x=10;m.dir=1;}if(m.x>innerWidth-60){m.x=innerWidth-60;m.dir=-1;}
-   m.frame=(m.frame+1)%4;
-   m.el.style.left=m.x+"px";
-   m.el.style.backgroundPosition=(-m.frame*44)+"px "+(m.dir>0?-88:-44)+"px";
-  });},140);
- /* 最下部で退場 */
- addEventListener("scroll",function(){
-  var nearBottom=scrollY+innerHeight>document.body.scrollHeight-80;
-  lane.style.opacity=nearBottom?".25":"1";},{passive:true});
-}
+/* ミニキャラ（下部レーン）は廃止（2027-01-01 libre指示：ミニキャラだけ消す） */
 
 /* 白蝋詳細から戻ると影が残る */
 if(slug==="hakuro")store("lc4-hakuro","1");

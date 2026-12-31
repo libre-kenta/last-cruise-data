@@ -147,22 +147,7 @@
     p.appendChild(img);
   });
 
-  /* ---------- ミニキャラが船内を散歩 ---------- */
-  var walkers = ["saku", "mio", "mayu", "haruka", "shoko", "soichi", "gen", "kyoichi"];
-  function spawnWalker() {
-    if (!document.hidden) {
-      var w = document.createElement("div");
-      w.className = "lc3-walker"; w.setAttribute("aria-hidden", "true");
-      var name = walkers[Math.floor(Math.random() * walkers.length)];
-      w.style.backgroundImage = "url(" + imgBase + "mini_" + name + "_poses.png)";
-      var dur = 16 + Math.random() * 12;
-      w.style.animationDuration = dur + "s, .8s";
-      document.body.appendChild(w);
-      setTimeout(function () { w.remove(); }, dur * 1000 + 400);
-    }
-    setTimeout(spawnWalker, 9000 + Math.random() * 14000);
-  }
-  setTimeout(spawnWalker, 3500);
+  /* ---------- ミニキャラの船内散歩は廃止（2027-01-01 libre指示：ミニキャラだけ消す） ---------- */
 
   /* ---------- ページ遷移：灯りの幕 ---------- */
   var curtain = document.createElement("div");
